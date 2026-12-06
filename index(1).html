@@ -108,7 +108,7 @@ input:focus,select:focus,button:focus-visible{outline:3px solid var(--sun);outli
 
 <script>
 /* ====== الإعدادات: غيّر هنا فقط ====== */
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw7kz7dQsJsKD-tA4qM3As1j5gMRpreChbR4JvDLCmj5RcBi0P-kpXX-QWkFSW7G5FT/exec"; // رابط سكربت Google الذي يرسل الطلب لبريدك
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw7kz7dQsJsKD-tA4qM3As1j5gMRpreChbR4JvDLCmj5RcBi0P-kpXX-QWkFSW7G5FT/exec";
 const SHIPPING = 7; // سعر التوصيل بالدينار
 
 // لإضافة منتج جديد: انسخ كتلة {...} كاملة وغيّر بياناتها
@@ -192,7 +192,6 @@ $("#f").addEventListener("submit", async e => {
   if (!$("#gov").value) { err.textContent = "اختر ولايتك"; return; }
   err.textContent = "";
   const o = selOffer(), total = o.price + SHIPPING;
-  if (SCRIPT_URL.startsWith("ضع")) { err.textContent = "لم يتم ربط الرابط بعد (SCRIPT_URL)"; return; }
   const data = new URLSearchParams({
     product: cur.name, offer: o.label, price: o.price, shipping: SHIPPING, total: total,
     name: $("#name").value.trim(), phone: phone, governorate: $("#gov").value, address: $("#addr").value.trim()
